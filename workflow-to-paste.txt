@@ -1,0 +1,34 @@
+name: Paper alerts
+on:
+  schedule:
+    - cron: '43 4,10,16 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: paper-alerts
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock --ignore-scripts web-push@3.6.7
+      - run: node notify.mjs
+        env:
+          PUSH_IPHONE: ${{ secrets.PUSH_IPHONE }}
+          PUSH_IPAD: ${{ secrets.PUSH_IPAD }}
+          PUSH_MAC: ${{ secrets.PUSH_MAC }}
+      - name: Remember which papers were sent
+        if: always()
+        run: |
+          [ -f papers-seen.json ] || exit 0
+          git add papers-seen.json
+          git diff --cached --quiet && exit 0
+          git config user.name "paper-alerts"
+          git config user.email "paper-alerts@users.noreply.github.com"
+          git commit -m "Paper alerts: update list"
+          git pull --rebase --autostash
+          git push
