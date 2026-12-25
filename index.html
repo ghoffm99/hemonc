@@ -7,52 +7,49 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="HemOnc">
-<meta name="theme-color" content="#0d6b84">
+<meta name="theme-color" content="#ffffff">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png?v=122">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=122">
 <title>HemOnc Pocket</title>
-<meta name="claude:search" content="An offline web app for haematology and oncology ward work. It keeps pseudonymised patient notes encrypted on the device, links each diagnosis to its Onkopedia guideline, and offers editable procedure checklists, a chemotherapy regimen library with a dose calculator, and clinical scores. Clean teal-and-white clinical interface with sidebar navigation.">
+<meta name="claude:search" content="An offline web app for haematology and oncology ward work. It keeps pseudonymised patient notes encrypted on the device, links each diagnosis to its Onkopedia guideline, and offers editable procedure checklists, a chemotherapy regimen library with a dose calculator, clinical scores, and a feed of new papers from PubMed. White pages set in Times New Roman, like a printed medical textbook, with sidebar navigation.">
 <style>
 :root{
-  --bg:#f3f5f7; --card:#fff; --ink:#15202b; --mute:#5b6875; --line:#dde3e9; --soft:#eef2f5;
-  --accent:#0d6b84; --accent-ink:#fff; --accent-soft:#e2f1f5;
-  --crit:#b42318; --crit-soft:#fdecea; --ok:#13784a; --ok-soft:#e5f5ec; --warn:#9a5b00; --warn-soft:#fff4df;
-  --r:14px; --nav:232px;
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:light;
+  --bg:#fff; --card:#fff; --ink:#111; --mute:#555; --line:#c9c9c9; --soft:#f4f4f4;
+  --accent:#1b365d; --accent-ink:#fff; --accent-soft:#eef1f6;
+  --crit:#9b1c1c; --crit-soft:#fff; --ok:#1f5c3a; --ok-soft:#fff; --warn:#7a4a00; --warn-soft:#fff;
+  --r:0px; --nav:226px;
+  font-family:"Times New Roman",Times,"Liberation Serif",serif;
   -webkit-text-size-adjust:100%;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0e1318;--card:#171e25;--ink:#e6edf3;--mute:#94a3b1;--line:#2a3540;--soft:#1e2730;
-  --accent:#4fb3cc;--accent-ink:#06222b;--accent-soft:#163540;--crit:#ff7b6b;--crit-soft:#3a1d1a;--ok:#5fd39a;--ok-soft:#14302a;--warn:#f0b35a;--warn-soft:#3a2c12;}
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink)}
-body{font-size:16px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+body{font-size:17.5px;line-height:1.45;-webkit-tap-highlight-color:transparent}
 a{color:var(--accent)}
 button,input,select,textarea{font:inherit;color:inherit}
 #app{display:flex;min-height:100%}
 nav#nav{position:fixed;top:0;left:0;bottom:0;width:var(--nav);background:var(--card);border-right:1px solid var(--line);
   padding:calc(env(safe-area-inset-top) + 18px) 12px 16px;display:flex;flex-direction:column;gap:4px;z-index:20}
-.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 16px;font-weight:700;font-size:17px;letter-spacing:-.01em}
-.brand .logo{width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:var(--accent-ink);font-size:15px;font-weight:800}
-.brand small{display:block;font-weight:500;color:var(--mute);font-size:12px}
-nav#nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:500}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 16px;font-weight:700;font-size:18.5px;}
+.brand .logo{width:34px;height:34px;flex:none}
+.brand small{display:block;font-weight:400;color:var(--mute);font-size:13.5px}
+nav#nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:0;text-decoration:none;color:var(--ink);font-weight:400}
 nav#nav a svg{width:21px;height:21px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav#nav a.on{background:var(--accent-soft);color:var(--accent)}
-nav#nav .navfoot{margin-top:auto;font-size:12px;color:var(--mute);padding:8px 12px}
+nav#nav .navfoot{margin-top:auto;font-size:13.5px;color:var(--mute);padding:8px 12px}
 .lockstate{display:inline-flex;align-items:center;gap:6px}
 main#main{flex:1;margin-left:var(--nav);padding:calc(env(safe-area-inset-top) + 22px) 28px calc(env(safe-area-inset-bottom) + 40px);max-width:1100px;width:100%}
 @media (max-width:820px){
   nav#nav{top:auto;right:0;width:auto;height:calc(64px + env(safe-area-inset-bottom));flex-direction:row;padding:6px 4px env(safe-area-inset-bottom);border-right:0;border-top:1px solid var(--line);justify-content:space-around;gap:0}
   .brand,.navfoot{display:none!important}
-  nav#nav a{flex-direction:column;gap:2px;font-size:10.5px;padding:6px 4px;flex:1;text-align:center}
+  nav#nav a{flex-direction:column;gap:2px;font-size:12px;padding:6px 4px;flex:1;text-align:center}
   main#main{margin-left:0;padding:calc(env(safe-area-inset-top) + 16px) 14px calc(84px + env(safe-area-inset-bottom))}
 }
-h1{font-size:28px;letter-spacing:-.02em;margin:4px 0 4px}
-h2{font-size:20px;letter-spacing:-.01em;margin:26px 0 10px}
-h3{font-size:16px;margin:0 0 8px}
+h1{font-size:30px;margin:4px 0 4px}
+h2{font-size:22px;margin:26px 0 10px}
+h3{font-size:17.5px;margin:0 0 8px}
 .sub{color:var(--mute);margin:0 0 18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
 .card.flush{padding:0;overflow:hidden}
@@ -61,69 +58,69 @@ h3{font-size:16px;margin:0 0 8px}
 .grid{display:grid;gap:12px}
 .g2{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 .g3{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
-.btn{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:11px;padding:10px 16px;min-height:44px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:0;padding:10px 16px;min-height:44px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn.danger{color:var(--crit);border-color:color-mix(in srgb,var(--crit) 40%,var(--line))}
-.btn.small{min-height:36px;padding:6px 12px;font-size:14px}
+.btn.small{min-height:36px;padding:6px 12px;font-size:15.5px}
 .btn.ghost{background:transparent;border-color:transparent;color:var(--accent)}
 .btn:disabled{opacity:.5}
-label.f{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:4px}
+label.f{display:block;font-size:14.5px;font-weight:700;color:var(--mute);margin-bottom:4px}
 .field{margin-bottom:12px}
 input[type=text],input[type=number],input[type=password],input[type=date],input[type=search],select,textarea{
-  width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px}
+  width:100%;border:1px solid var(--line);background:var(--card);border-radius:0;padding:10px 12px;min-height:44px;font-size:17.5px}
 textarea{min-height:90px;resize:vertical;line-height:1.4}
 textarea.code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13.5px;min-height:60vh;white-space:pre}
 input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--accent) 50%,transparent);outline-offset:1px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:600;color:var(--mute);border:1px solid transparent;cursor:pointer;text-decoration:none}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:0;background:var(--soft);font-size:14.5px;font-weight:700;color:var(--mute);border:1px solid transparent;cursor:pointer;text-decoration:none}
 .chip.on{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
-.badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:700;background:var(--soft);color:var(--mute)}
+.badge{display:inline-block;padding:2px 8px;border-radius:0;font-size:13.5px;font-weight:700;background:var(--soft);color:var(--mute)}
 .badge.V{background:var(--crit-soft);color:var(--crit)} .badge.I{background:var(--warn-soft);color:var(--warn)} .badge.N{background:var(--ok-soft);color:var(--ok)}
 .badge.acc{background:var(--accent-soft);color:var(--accent)}
 .badge.warn{background:var(--warn-soft);color:var(--warn)}
 .badge.red{background:var(--crit-soft);color:var(--crit)}
 .list a.item,.list .item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .list .item:last-child{border-bottom:0}
-.item .t{font-weight:600}
-.item .d{font-size:13.5px;color:var(--mute)}
-.chev{color:var(--mute);font-size:22px;line-height:1}
-.notice{border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px;background:var(--warn-soft);color:var(--ink);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent)}
+.item .t{font-weight:700}
+.item .d{font-size:15px;color:var(--mute)}
+.chev{color:var(--mute);font-size:24px;line-height:1}
+.notice{border-radius:0;padding:12px 14px;font-size:15.5px;margin-bottom:14px;background:var(--warn-soft);color:var(--ink);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent)}
 .notice.info{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
 .notice.crit{background:var(--crit-soft);border-color:color-mix(in srgb,var(--crit) 30%,transparent)}
-.pii-warn{font-size:13px;color:var(--crit);margin-top:5px}
-.prog{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
-.prog>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .2s}
+.pii-warn{font-size:14.5px;color:var(--crit);margin-top:5px}
+.prog{height:8px;border-radius:0;background:var(--soft);overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--accent);border-radius:0;transition:width .2s}
 .cl-sec{margin-top:18px}
-.cl-sec h3{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:0 0 6px}
-.cl-item{display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:8px;cursor:pointer;user-select:none}
-.cl-item .box{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;margin-top:1px;font-weight:800;color:transparent}
+.cl-sec h3{font-size:15.5px;color:var(--mute);margin:0 0 6px}
+.cl-item{display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:0;background:var(--card);margin-bottom:8px;cursor:pointer;user-select:none}
+.cl-item .box{flex:none;width:28px;height:28px;border-radius:0;border:2px solid var(--line);display:grid;place-items:center;margin-top:1px;font-weight:700;color:transparent}
 .cl-item.done .box{background:var(--ok);border-color:var(--ok);color:#fff}
 .cl-item.done .txt{color:var(--mute);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mute) 50%,transparent)}
 .cl-item.crit{border-left:4px solid var(--crit)}
-.cl-item .det{font-size:13.5px;color:var(--mute);margin-top:3px;text-decoration:none}
-.crit-mark{color:var(--crit);font-weight:800;margin-right:4px}
-.refs{font-size:13px;color:var(--mute);padding-left:18px}
+.cl-item .det{font-size:15px;color:var(--mute);margin-top:3px;text-decoration:none}
+.crit-mark{color:var(--crit);font-weight:700;margin-right:4px}
+.refs{font-size:14.5px;color:var(--mute);padding-left:18px}
 .refs li{margin-bottom:5px}
-table.t{width:100%;border-collapse:collapse;font-size:14.5px}
-table.t th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);padding:8px 10px;border-bottom:1px solid var(--line)}
+table.t{width:100%;border-collapse:collapse;font-size:16px}
+table.t th{text-align:left;font-size:13.5px;color:var(--mute);padding:8px 10px;border-bottom:1px solid var(--line)}
 table.t td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 table.t tr:last-child td{border-bottom:0}
-.dose{font-weight:800;font-size:16px;white-space:nowrap}
-.small{font-size:13px;color:var(--mute)}
-.tabs{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:12px;margin:10px 0 18px;overflow-x:auto}
-.tabs a{flex:1;text-align:center;padding:9px 12px;border-radius:9px;text-decoration:none;color:var(--mute);font-weight:600;white-space:nowrap}
-.tabs a.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.dose{font-weight:700;font-size:17.5px;white-space:nowrap}
+.small{font-size:14.5px;color:var(--mute)}
+.tabs{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:0;margin:10px 0 18px;overflow-x:auto}
+.tabs a{flex:1;text-align:center;padding:9px 12px;border-radius:0;text-decoration:none;color:var(--mute);font-weight:700;white-space:nowrap}
+.tabs a.on{background:var(--card);color:var(--ink);}
 .kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.kv div{background:var(--soft);border-radius:10px;padding:10px 12px}
-.kv b{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.kv div{background:var(--soft);border-radius:0;padding:10px 12px}
+.kv b{display:block;font-size:13.5px;color:var(--mute);font-weight:700}
 .kv span{font-weight:700}
 .scorebox .res{margin-top:8px;font-weight:700;color:var(--accent)}
 .check{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
 .check input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
 ul.orient{margin:0;padding-left:20px} ul.orient li{margin-bottom:6px}
 .lock{max-width:440px;margin:6vh auto}
-.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:0;font-weight:700;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:.95}
-details.card summary{cursor:pointer;font-weight:600;list-style:none}
+details.card summary{cursor:pointer;font-weight:700;list-style:none}
 details.card summary::-webkit-details-marker{display:none}
 details.card summary::after{content:'＋';float:right;color:var(--mute)}
 details.card[open] summary::after{content:'－'}
@@ -141,7 +138,7 @@ hr.s{border:0;border-top:1px solid var(--line);margin:14px 0}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:grid;place-items:center;z-index:100;padding:20px}.modal .card{max-width:420px;width:100%;margin:0}
 
 .pw-res{border-radius:var(--r);padding:16px 18px;margin-bottom:14px;background:var(--accent);color:var(--accent-ink)}
-.pw-res .small{color:inherit;opacity:.85}.pw-res .pw-rec{font-size:19px;font-weight:700;margin:2px 0 4px}
+.pw-res .small{color:inherit;opacity:.85}.pw-res .pw-rec{font-size:21px;font-weight:700;margin:2px 0 4px}
 .pw-res .chip.on{background:var(--card);color:var(--accent)}.pw-res .btn{background:transparent;color:inherit;border-color:currentColor}
 .pw-res.pending{background:var(--warn-soft);color:var(--ink);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent)}
 .tree{overflow-x:auto;padding:16px 8px 20px;position:relative}
@@ -159,12 +156,12 @@ hr.s{border:0;border-top:1px solid var(--line);margin:14px 0}
 .tree ul.on::before,.tree li.on::after{border-left-color:var(--accent);border-left-width:3px}
 .tree li.on::before,.tree li.on::after{border-top-color:var(--accent);border-top-width:3px}
 .tree li:first-child.on::before,.tree li:last-child.on::after{border-top:0}
-.tree .edge{font-size:11.5px;font-weight:700;color:var(--mute);background:var(--soft);border-radius:999px;padding:1px 8px;margin:0 0 6px;white-space:nowrap}
+.tree .edge{font-size:13px;font-weight:700;color:var(--mute);background:var(--soft);border-radius:0;padding:1px 8px;margin:0 0 6px;white-space:nowrap}
 .tree li.on>.edge{background:var(--accent);color:var(--accent-ink)}
-.nd{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.3;width:max-content;max-width:190px;min-width:90px;opacity:.55}
-.nd.on{opacity:1;border-color:var(--accent);font-weight:600}
+.nd{border:1.5px solid var(--line);background:var(--card);border-radius:0;padding:8px 10px;font-size:14.5px;line-height:1.3;width:max-content;max-width:190px;min-width:90px;opacity:.55}
+.nd.on{opacity:1;border-color:var(--accent);font-weight:700}
 .nd.lf{background:var(--soft);border-style:dashed}
-.nd.hit{background:var(--accent);color:var(--accent-ink);border-style:solid;opacity:1;box-shadow:0 2px 10px color-mix(in srgb,var(--accent) 35%,transparent)}
+.nd.hit{background:var(--accent);color:var(--accent-ink);border-style:solid;opacity:1;}
 .nd.stop{border-color:var(--warn);background:var(--warn-soft);opacity:1;font-weight:700}
 .nd.stub{opacity:.4;padding:2px 10px}
 
@@ -173,8 +170,54 @@ hr.s{border:0;border-top:1px solid var(--line);margin:14px 0}
 .em-call ul,.em-dont ul{margin:6px 0 0;padding-left:20px}
 .em-phones{margin-top:10px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--crit) 25%,transparent);font-weight:700}
 .em-dont{background:var(--crit);color:#fff;border-radius:var(--r);padding:14px 18px;margin:14px 0}
-.em-time{font-size:20px;font-weight:800;margin-top:2px}
+.em-time{font-size:22px;font-weight:700;margin-top:2px}
 .em-clock{border-left:5px solid var(--accent)}
+
+.pa{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px}
+.pa-t{display:block;font-weight:400;color:var(--ink);text-decoration:none;margin:3px 0;overflow-wrap:anywhere}.pa.un .pa-t{font-weight:700}
+.pa .row{margin-top:10px}.pa-abs{white-space:pre-wrap;font-size:16.5px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+nav#nav a{position:relative}.cnt{margin-left:auto;background:var(--accent);color:var(--accent-ink);border-radius:0;font-size:13.5px;padding:1px 7px}
+nav#nav{overflow-y:auto}
+@media (max-width:820px){nav#nav{overflow-x:auto;overflow-y:hidden;justify-content:flex-start;scrollbar-width:none}nav#nav a{flex:1 0 68px}.cnt{position:absolute;top:2px;left:calc(50% + 6px);font-size:11.5px;padding:0 5px}}
+
+/* ----- Textbook look ----- */
+h1{font-size:34px;font-weight:400;line-height:1.1;padding-bottom:0}
+h2{font-size:23px;font-weight:700;border-bottom:1px solid var(--ink);padding-bottom:4px;margin:32px 0 12px}
+h3{font-size:19px}.sub{font-style:italic;font-size:18px}
+nav#nav{border-right:1px solid var(--ink);padding-left:0;padding-right:0}
+.brand{padding:4px 18px 18px;font-size:21px;font-weight:400;line-height:1.1;border-bottom:1px solid var(--line);margin-bottom:8px}.brand small{font-style:italic;font-size:14px;margin-top:3px}
+nav#nav a{padding:10px 18px;font-size:18px}nav#nav a svg{stroke-width:1.4;width:20px;height:20px}
+nav#nav a.on{background:none;color:var(--ink);font-weight:700;box-shadow:inset 3px 0 0 var(--crit)}
+nav#nav .navfoot{padding:8px 18px}nav#nav .navfoot a{display:inline;padding:0;font-size:inherit;text-decoration:underline}
+.card.flush.list{border-width:1px 0}.list a.item,.list .item{padding:14px 4px}
+.btn{font-weight:400;border-color:#777}.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}.btn.ghost{padding-left:0;text-decoration:underline;text-underline-offset:3px}.btn.danger{border-color:var(--crit)}
+input[type=text],input[type=number],input[type=password],input[type=date],input[type=search],select,textarea{border-color:#8a8a8a}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--accent)}
+label.f{font-weight:400;color:var(--ink)}
+.chip{background:none;border:1px solid var(--line);color:var(--ink);font-weight:400;min-height:36px;border-radius:0}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.badge{background:none;padding:0;font-weight:400;font-style:italic}.badge.V,.badge.I,.badge.N,.badge.acc,.badge.warn,.badge.red{background:none}.badge.V,.badge.red{font-weight:700}
+.tabs{background:none;padding:0;gap:0;border-bottom:1px solid var(--ink)}.tabs a{color:var(--mute);font-weight:400;font-size:18px}.tabs a.on{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px 0 var(--crit)}
+.kv{gap:0 18px}.kv div{background:none;border-top:1px solid var(--ink);padding:7px 0 10px}.kv b{font-weight:400;font-style:italic}.kv span{font-size:19px}
+.notice{border-width:1px 0;padding:12px 0}.notice.info{border-color:var(--accent)}.notice.crit{border-color:var(--crit)}
+.prog{height:3px;border-radius:0;background:var(--line)}.prog>i{border-radius:0;background:var(--ink)}
+.cl-sec h3{font-size:19px;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:4px}
+.cl-item{border-width:0 0 1px;margin:0;padding:12px 4px;font-size:18px}.cl-item.crit{border-left-width:0}.cl-item .box{width:24px;height:24px;border:1px solid #555}
+.cl-item.crit .txt{font-weight:700}
+table.t th{font-style:italic;font-weight:400;border-bottom:1px solid var(--ink)}.card.flush:not(.list){border-width:2px 0;border-color:var(--ink)}
+.dose{font-size:19px}
+.em-tile{border:1px solid var(--line);border-top:3px solid var(--crit)}.em-tile h3{color:var(--crit)}
+.em-call{border:2px solid var(--crit)}.em-call>b,.em-dont>b{font-size:19px}.em-clock{border-left-width:1px;border-top:3px solid var(--ink)}
+.pa{border-width:0 0 1px;padding:16px 0;margin:0}.pa-t{font-size:20px;line-height:1.3}.pa-abs{font-size:18px;line-height:1.5;border-top:0;padding-top:0;max-width:72ch}
+.pa .btn.small{border:0;padding:0;margin-right:14px;text-decoration:underline;text-underline-offset:3px}
+.nd{opacity:.75;color:var(--ink)}.nd.hit{color:#fff}.tree .edge{background:var(--card);font-weight:400;font-style:italic;border-radius:0}
+.cnt{background:none;color:var(--crit);font-weight:700}
+@media (max-width:820px){
+ nav#nav{border-right:0;border-top:1px solid var(--ink);padding-left:4px;padding-right:4px}
+ nav#nav a{font-size:13px;padding:6px 4px;flex:1 0 74px}nav#nav a.on{box-shadow:inset 0 3px 0 var(--crit)}
+ .cnt{font-size:12px;background:var(--card);padding:0 3px;top:4px}h1{font-size:30px}
+}
+.notice.info{background:none}.em-clock{border-left-color:var(--line)}.em-call{margin-top:12px}
 
 </style>
 </head>
@@ -2038,7 +2081,7 @@ intro: Work-up → mobilisation → high-dose therapy → day 0 → aplasia → 
 
 'use strict';
 /* ===== HemOnc Pocket – app logic (vanilla JS, offline, local-only) ===== */
-const APP_VERSION = '1.2.0';
+const APP_VERSION = '1.4.0';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2204,6 +2247,7 @@ const NAV = [
   ['patients', 'Patients', '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'],
   ['guidelines', 'Onkopedia', '<path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M18 20h2V6"/><path d="M8 9h6M8 13h6"/>'],
   ['pathways', 'Pathways', '<circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="12" r="2.2"/><path d="M6 7.2v9.6M6 12h4a4 4 0 0 0 4-4V8M14 12h1.8"/>'],
+  ['papers', 'Papers', '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>'],
   ['checklists', 'Checklists', '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/>'],
   ['regimens', 'Regimens', '<rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="M9.5 8.5l5 7"/>'],
   ['tools', 'Tools', '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v4"/>'],
@@ -2211,9 +2255,10 @@ const NAV = [
 ];
 function renderNav() {
   const r = route(); const cur = r.name === 'patient' ? 'patients' : r.name === 'pathways' ? 'pathways' : r.name === 'checklist' ? 'checklists' : (r.name === 'regimen' || r.name === 'drugs') ? 'regimens' : r.name;
-  $('#nav').innerHTML = `<div class="brand"><div class="logo">H</div><div>HemOnc Pocket<small>Haematology & Oncology</small></div></div>` +
-    NAV.map(([id, label, path]) => `<a href="#${id}" class="${cur === id ? 'on' : ''}"><svg viewBox="0 0 24 24">${path}</svg><span>${label}</span></a>`).join('') +
-    `<div class="navfoot"><span class="lockstate">${S.locked ? '🔒 Patient data locked' : '🔓 Unlocked'}</span>${!S.locked ? ` · <a href="#" data-act="lock">Lock</a>` : ''}<br>v${APP_VERSION} · data stays on this device</div>`;
+  $('#nav').innerHTML = `<div class="brand"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1286a3"/><stop offset="1" stop-color="#073f50"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#lg)"/><path d="M50 16C56 28 74.5 43 74.5 60A24.5 24.5 0 0 1 25.5 60C25.5 43 44 28 50 16Z" fill="#fff"/><circle cx="53.5" cy="64.5" r="12.5" fill="#d94842"/><circle cx="53.5" cy="64.5" r="5.5" fill="#f29a93"/><circle cx="41.5" cy="53.5" r="6.8" fill="#fff" stroke="#0d6b84" stroke-width="2.2"/><circle cx="40.8" cy="54" r="3" fill="#0d6b84"/></svg><div>HemOnc Pocket<small>Haematology & Oncology</small></div></div>` +
+    NAV.map(([id, label, path]) => `<a href="#${id}" class="${cur === id ? 'on' : ''}"><svg viewBox="0 0 24 24">${path}</svg><span>${label}</span>${id === 'papers' && paUnread() ? `<b class="cnt">${paUnread()}</b>` : ''}</a>`).join('') +
+    `<div class="navfoot"><span class="lockstate">${S.locked ? 'Patient data locked' : 'Unlocked'}</span>${!S.locked ? ` · <a href="#" data-act="lock">Lock</a>` : ''}<br>v${APP_VERSION} · data stays on this device</div>`;
+  const on = $('#nav a.on'), nv = $('#nav'); if (on && nv.scrollWidth > nv.clientWidth) nv.scrollLeft = on.offsetLeft - (nv.clientWidth - on.offsetWidth) / 2;
 }
 
 function render(keepScroll) {
@@ -2242,12 +2287,13 @@ VIEWS.home = () => {
   }
   return `<h1>HemOnc Pocket</h1><p class="sub">Pseudonymised patient notes with Onkopedia links, checklists and a regimen library – stored only on this iPad.</p>
   <div class="grid g3">
-    <a class="card em-tile" href="#emergency" style="margin:0"><h3>⚠︎ Emergencies</h3><div class="small">APL, leukostasis, TLS, neutropenic fever, hypercalcaemia, MSCC, anaphylaxis</div></a>
+    <a class="card em-tile" href="#emergency" style="margin:0"><h3>Emergencies</h3><div class="small">APL, leukostasis, TLS, neutropenic fever, hypercalcaemia, MSCC, anaphylaxis</div></a>
     ${tile('patients', 'Patients', S.locked ? 'Locked – unlock with your passphrase' : `${S.db.patients.filter(p => p.status !== 'archived').length} active`)}
     ${tile('guidelines', 'Onkopedia', `${ENTITY_LIST.length - 1} entities linked`)}
     ${tile('pathways', 'Pathways', 'Decision trees with highlighted route')}
     ${tile('checklists', 'Checklists', `${cls().length} checklists`)}
     ${tile('regimens', 'Regimens', `${regs().length} regimens + dose calculator`)}
+    ${tile('papers', 'Papers', PA.at ? `${paUnread()} new from PubMed` : 'New trials, CAR-T and bispecifics')}
     ${tile('tools', 'Tools', 'BSA, CrCl, scores, CRS/ICANS')}
     ${tile('settings', 'Backup & privacy', 'Encrypted export, auto-lock')}
   </div>${tasks}${S.locked ? `<div class="notice info" style="margin-top:18px">Patient data is encrypted. <a href="#patients">Unlock</a> to see tasks and due cycles.</div>` : ''}`;
@@ -2263,7 +2309,7 @@ function lockScreen() {
     <div class="field"><label class="f">Repeat passphrase</label><input type="password" id="pw2" autocomplete="new-password"></div>
     <label class="check"><input type="checkbox" id="pwok"> I understand that a forgotten passphrase means data loss.</label>
     <div id="pwmsg" class="pii-warn"></div><button class="btn primary" data-act="setup" style="margin-top:10px">Create storage</button></div>`;
-  return `<div class="lock card"><h2 class="mt0">🔒 Unlock patient data</h2>
+  return `<div class="lock card"><h2 class="mt0">Unlock patient data</h2>
     <div class="field"><label class="f">Passphrase</label><input type="password" id="pw" autocomplete="current-password"></div>
     <div id="pwmsg" class="pii-warn"></div><button class="btn primary" data-act="unlock">Unlock</button>
     <p class="small" style="margin-top:14px">Auto-lock after ${S.settings.autolock} min of inactivity (Settings).</p></div>`;
@@ -2285,7 +2331,7 @@ VIEWS.patients = () => {
     const open = (p.tasks || []).filter(t => !t.done); const od = open.filter(t => t.due && t.due < todayISO()).length;
     return `<a class="item" href="#patient/${p.id}/data"><div><div class="t">${esc(p.code)} <span class="small">${esc([p.age && p.age + ' y', p.sex].filter(Boolean).join(' · '))}</span></div>
     <div class="d">${esc(e ? e.name : 'No diagnosis selected')}${p.dx ? ' – ' + esc(p.dx) : ''}</div>
-    ${th ? `<div class="d">▶ ${esc(regById(th.reg)?.name || th.reg)}${info ? ` · C${info.cycle} D${info.day}` : ''}</div>` : ''}</div>
+    ${th ? `<div class="d">${esc(regById(th.reg)?.name || th.reg)}${info ? ` · C${info.cycle} D${info.day}` : ''}</div>` : ''}</div>
     <div class="row">${open.length ? `<span class="badge ${od ? 'red' : 'acc'}">${open.length} task${open.length > 1 ? 's' : ''}</span>` : ''}<span class="chev">›</span></div></a>`;
   }).join('') : `<div class="item muted">No patients yet.</div>`}</div>`;
 };
@@ -2344,7 +2390,7 @@ PTABS.guideline = p => {
     <p class="small" style="margin-bottom:0">Own short summary of guideline/trial data (status 12/2026). Always verify in the current Onkopedia version and discuss in the tumour board.</p></div>` : `<div class="notice info">No curated orientation for this entity yet – use the Onkopedia link. You can document the decision parameters below.</div>`}
   <div class="card"><div class="spread"><h3 class="mt0">Decision parameters the guideline needs</h3><span class="small" id="pp-count">${filled}/${params.length} documented</span></div>
     <div class="prog" style="margin:6px 0 12px"><i id="pp-prog" style="width:${Math.round(filled / params.length * 100)}%"></i></div>
-    ${params.map((q, i) => `<div class="field"><label class="f"><span id="ppm-${i}">${(p.params[i] || '').trim() ? '✅' : '⬜'}</span> ${esc(q)}</label><input type="text" value="${esc(p.params[i] || '')}" data-pp="${i}" data-pii><div class="pii-warn"></div></div>`).join('')}</div>
+    ${params.map((q, i) => `<div class="field"><label class="f"><span id="ppm-${i}">${(p.params[i] || '').trim() ? '☑\uFE0E' : '☐'}</span> ${esc(q)}</label><input type="text" value="${esc(p.params[i] || '')}" data-pp="${i}" data-pii><div class="pii-warn"></div></div>`).join('')}</div>
   ${(det.scores || []).map(sid => scoreBox(sid, p.scores[sid] || {}, `data-pscore="${sid}"`, 'ps-' + sid)).join('')}
   ${(det.regs || []).length ? `<div class="card"><h3>Regimens in the library for this entity</h3><div class="row">${det.regs.filter(regById).map(id => `<a class="chip" href="#regimen/${id}" data-act="calc-pid" data-pid="${p.id}">${esc(regById(id).name)}</a>`).join('')}</div></div>` : ''}`;
 };
@@ -2564,7 +2610,7 @@ VIEWS.settings = () => `<h1>Settings, backup & privacy</h1>
   <div class="row"><button class="btn" data-act="export-lib">Export library</button><label class="btn">Import library<input type="file" accept=".json,application/json" data-act="import-lib" hidden></label><button class="btn" data-act="restore-defaults">Restore deleted defaults</button></div></div>
   ${!S.locked ? `<div class="card"><h3>Change passphrase</h3><div class="grid g2"><input type="password" id="np1" placeholder="New passphrase (min. 8)"><input type="password" id="np2" placeholder="Repeat"></div><button class="btn" data-act="change-pass" style="margin-top:10px">Change</button></div>` : ''}
   <div class="card"><h3>Data protection (Datenschutz)</h3><ul class="orient small">
-   <li>Everything is stored locally on this iPad (encrypted patient vault + library). Nothing is sent to a server; Onkopedia links transmit only the guideline address.</li>
+   <li>Patient data and your library are stored only on this device (patient data encrypted) and are never sent anywhere. The Papers tab sends its fixed search terms to PubMed (NLM, USA), which, like any website, sees your IP address; Onkopedia links transmit only the guideline address.</li>
    <li>Pseudonymised data are still personal data under GDPR (Art. 4(5), Recital 26). Use codes only you can resolve, age instead of birth date, no names/initials, case numbers, addresses or photos. The app flags typical identifiers in free text.</li>
    <li><b>Before using it with real patient information, clarify with the LMU Klinikum data protection officer (Datenschutzbeauftragte/r) and IT whether patient-related notes on a personal device are permitted</b>; many hospitals require managed devices (MDM) and forbid local copies. Use a device passcode and Face ID.</li>
    <li>The official record is always the hospital information system.</li></ul></div>
@@ -2633,7 +2679,7 @@ document.addEventListener('click', async ev => {
     case 'export-all': { if (!S.locked) await saveVault(); downloadJSON({ app: 'HemOnc Pocket', type: 'backup', v: 1, exported: new Date().toISOString(), vault: LS.get('hoa.vault', null), regOv: LS.get('hoa.regOv', {}), clOv: LS.get('hoa.clOv', {}) }, `hemonc-backup-${todayISO()}.json`); break; }
     case 'export-lib': downloadJSON({ app: 'HemOnc Pocket', type: 'library', v: 1, regOv: LS.get('hoa.regOv', {}), clOv: LS.get('hoa.clOv', {}) }, `hemonc-library-${todayISO()}.json`); break;
     case 'change-pass': { const a1 = $('#np1').value, a2 = $('#np2').value; if (a1.length < 8 || a1 !== a2) return toast('Min. 8 characters, both identical'); await changePass(a1); toast('Passphrase changed'); render(); break; }
-    case 'wipe': { if (await askConfirm('Delete ALL patient data, edits and settings on this device?') && await askConfirm('Really? This cannot be undone.')) { ['hoa.vault', 'hoa.regOv', 'hoa.clOv', 'hoa.runs', 'hoa.settings', 'hoa.calc'].forEach(LS.del); S.key = null; S.db = null; S.locked = true; invalidateLib(); render(); toast('All data deleted'); } break; }
+    case 'wipe': { if (await askConfirm('Delete ALL patient data, edits and settings on this device?') && await askConfirm('Really? This cannot be undone.')) { ['hoa.vault', 'hoa.regOv', 'hoa.clOv', 'hoa.runs', 'hoa.settings', 'hoa.calc', 'hoa.phones', 'hoa.papers', 'hoa.papersSeen', 'hoa.papersSaved'].forEach(LS.del); S.key = null; S.db = null; S.locked = true; invalidateLib(); render(); toast('All data deleted'); } break; }
   }
 });
 function loadCalcFromPatient(p) { Object.assign(S.calc, { h: p.height, w: p.weight, age: p.age, sex: p.sex === 'f' ? 'f' : 'm', cr: p.cr, crUnit: p.crUnit || 'mg/dl', pid: p.id }); LS.set('hoa.calc', S.calc); }
@@ -2647,7 +2693,7 @@ document.addEventListener('input', ev => {
   if (el.dataset.calc !== undefined) { S.calc[el.dataset.calc] = el.value; refreshCalc(); return; }
   const r = route(); const p = r.name === 'patient' ? getP(r.a) : null;
   if (p && el.dataset.pf) { p[el.dataset.pf] = el.value; touch(p); if (['height', 'weight', 'age', 'cr', 'crUnit', 'sex'].includes(el.dataset.pf)) { const b = bsa(p.height, p.weight, S.calc.method), c = crcl(p.age, p.weight, p.cr, p.crUnit, p.sex); $('#p-bsa').textContent = b ? b.toFixed(2) + ' m²' : '–'; $('#p-crcl').textContent = c ? Math.round(c) + ' ml/min' : '–'; } return; }
-  if (p && el.dataset.pp !== undefined) { p.params[el.dataset.pp] = el.value; touch(p); const m = $('#ppm-' + el.dataset.pp); if (m) m.textContent = el.value.trim() ? '✅' : '⬜'; const all = $$('[data-pp]'); const f = all.filter(x => x.value.trim()).length; $('#pp-count').textContent = `${f}/${all.length} documented`; $('#pp-prog').style.width = Math.round(f / all.length * 100) + '%'; return; }
+  if (p && el.dataset.pp !== undefined) { p.params[el.dataset.pp] = el.value; touch(p); const m = $('#ppm-' + el.dataset.pp); if (m) m.textContent = el.value.trim() ? '☑\uFE0E' : '☐'; const all = $$('[data-pp]'); const f = all.filter(x => x.value.trim()).length; $('#pp-count').textContent = `${f}/${all.length} documented`; $('#pp-prog').style.width = Math.round(f / all.length * 100) + '%'; return; }
   if (p && el.dataset.pt) { const [i, k] = el.dataset.pt.split('.'); p.therapy[+i][k] = el.value; touch(p); if (k === 'cstart' || k === 'cycle') { const n = $('#thinfo-' + i); if (n) n.innerHTML = thInfoHTML(p.therapy[+i]); } return; }
   if (p && el.dataset.pscore && el.dataset.t === 'n') { (p.scores[el.dataset.pscore] ||= {})[el.dataset.k] = el.value; touch(p); updScore(el.dataset.pscore, p.scores[el.dataset.pscore], 'ps-'); return; }
   if (el.dataset.tscore && el.dataset.t === 'n') { S.toolVals ||= {}; (S.toolVals[el.dataset.tscore] ||= {})[el.dataset.k] = el.value; updScore(el.dataset.tscore, S.toolVals[el.dataset.tscore], 'ts-'); return; }
@@ -2667,7 +2713,7 @@ document.addEventListener('change', async ev => {
   if (p && el.dataset.pscore) { const v = (p.scores[el.dataset.pscore] ||= {}); v[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value; touch(p); updScore(el.dataset.pscore, v, 'ps-'); return; }
   if (p && el.dataset.ptc) { const [i, f] = el.dataset.ptc.split('.'); (p.therapy[+i].checks ||= {})[f] = el.checked; touch(p); return; }
   if (p && el.dataset.pf === 'entity') { render(true); return; }
-  if (el.hasAttribute('data-pii')) { const w = el.parentElement.querySelector('.pii-warn') || el.closest('.card')?.querySelector('.pii-warn'); const hits = detectPII(el.value); if (w) w.textContent = hits.length ? '⚠︎ Possible identifier: ' + hits.join('; ') + '. Please pseudonymise.' : ''; }
+  if (el.hasAttribute('data-pii')) { const w = el.parentElement.querySelector('.pii-warn') || el.closest('.card')?.querySelector('.pii-warn'); const hits = detectPII(el.value); if (w) w.textContent = hits.length ? 'Possible identifier: ' + hits.join('; ') + '. Please pseudonymise.' : ''; }
 });
 document.addEventListener('keydown', ev => { S.lastActive = Date.now(); if (ev.key === 'Enter' && ev.target.id === 'pw') $('[data-act="unlock"]')?.click(); if (ev.key === 'Enter' && ev.target.id === 'pw2') $('[data-act="setup"]')?.click(); });
 document.addEventListener('pointerdown', () => { S.lastActive = Date.now(); });
@@ -3231,6 +3277,121 @@ function emDoseTable(e) {
 }
 function clockText(t0) { const m = Math.floor((Date.now() - t0) / 60000); const late = m >= 60; return `<span class="${late ? 'overdue' : ''}">${m} min since time zero${late ? ' – 60-min target passed' : ` – ${60 - m} min left to give antibiotics`}</span>`; }
 setInterval(() => { const r = route(); if (r.name === 'emergency' && r.a) { const t0 = (S.emClock || {})[r.a]; const el = $('#em-clock'); if (el && t0) el.innerHTML = clockText(t0); } }, 15000);
+
+/* ===== Papers: live PubMed searches (NCBI E-utilities). Sends only the fixed search terms below, never patient data. ===== */
+const PJ = {
+  general: ['N Engl J Med', 'Lancet', 'JAMA', 'BMJ', 'Nat Med', 'NEJM Evid'],
+  basic: ['Nature', 'Science', 'Cell'],
+  clin: ['Lancet Oncol', 'Lancet Haematol', 'J Clin Oncol', 'Ann Oncol', 'JAMA Oncol', 'Blood', 'Leukemia'],
+  pre: ['Cancer Cell', 'Cancer Discov', 'Blood Cancer Discov', 'Nat Cancer', 'Nat Biotechnol', 'Nat Biomed Eng', 'Nat Immunol', 'Immunity', 'Sci Transl Med', 'Sci Immunol', 'Nat Commun', 'J Exp Med', 'J Clin Invest', 'Mol Ther', 'J Immunother Cancer', 'Clin Cancer Res', 'Cancer Res', 'Cancer Immunol Res', 'Blood Adv', 'Haematologica', 'J Hematol Oncol', 'Mol Cancer', 'Signal Transduct Target Ther', 'Sci Adv', 'Cell Rep Med', 'EMBO Mol Med']
+};
+const pAny = (tag, ...w) => '(' + w.map(x => `"${x}"[${tag}]`).join(' OR ') + ')';
+const pJ = (...k) => pAny('ta', ...k.flatMap(x => PJ[x]));
+const P_NOT = ' NOT (Letter[pt] OR Comment[pt] OR Editorial[pt] OR News[pt] OR "Published Erratum"[pt] OR "Case Reports"[pt])';
+const P_HAEM = pAny('tiab', 'leukemia', 'leukaemia', 'lymphoma', 'myeloma', 'myelodysplastic', 'myeloproliferative', 'myelofibrosis', 'polycythemia vera', 'amyloidosis', 'aplastic anemia', 'hemolytic', 'thrombocytopenia', 'thrombotic thrombocytopenic purpura', 'hemophilia', 'haemophilia', 'sickle cell', 'thalassemia', 'cell transplantation', 'graft-versus-host');
+const P_ONC = pAny('tiab', 'cancer', 'carcinoma', 'sarcoma', 'melanoma', 'glioma', 'glioblastoma', 'mesothelioma', 'neuroendocrine', 'solid tumors', 'solid tumours');
+const P_TRIAL = '("clinical trial"[pt] OR "randomized controlled trial"[pt] OR "practice guideline"[pt] OR phase[ti] OR trial[tiab] OR randomized[tiab] OR randomised[tiab] OR recommendations[ti])';
+const P_CAR = pAny('tiab', 'chimeric antigen receptor', 'chimeric antigen receptors', 'CAR T', 'CAR-T', 'CAR NK', 'CAR cell');
+const P_BI = '(bispecific[tiab] OR bispecifics[tiab] OR trispecific[tiab] OR "T-cell engager"[tiab] OR "T-cell engagers"[tiab] OR "T cell engager"[tiab] OR "T cell engagers"[tiab])';
+const P_AML = pAny('tiab', 'acute myeloid leukemia', 'acute myeloid leukaemia', 'AML');
+const PAPER_GROUPS = [
+  { id: 'aml', t: 'AML: CAR-T & bispecifics', d: 'All journals, preclinical and clinical', q: `${P_AML} AND (${P_CAR} OR ${P_BI})${P_NOT}` },
+  { id: 'cart', t: 'CAR-T / CAR-NK', d: 'Top journals, preclinical and clinical', q: `${P_CAR} AND ${pJ('general', 'basic', 'clin', 'pre')}${P_NOT}` },
+  { id: 'bi', t: 'Bispecifics & T-cell engagers', d: 'Top journals, preclinical and clinical', q: `${P_BI} AND ${pJ('general', 'basic', 'clin', 'pre')}${P_NOT}` },
+  { id: 'haem', t: 'Haematology trials & guidelines', d: 'NEJM, Lancet family, JCO, Blood, Leukemia …', q: `${P_HAEM} AND ${pJ('general', 'clin')} AND ${P_TRIAL}${P_NOT}` },
+  { id: 'onc', t: 'Oncology trials & guidelines', d: 'NEJM, Lancet family, JCO, Annals …', q: `${P_ONC} AND ${pJ('general', 'clin')} AND ${P_TRIAL}${P_NOT}` },
+];
+const EUT = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/';
+const PA = Object.assign({ days: 7, at: 0, items: [] }, LS.get('hoa.papers', {}));
+const paSeen = LS.get('hoa.papersSeen', {}); let paSaved = LS.get('hoa.papersSaved', []);
+let paBusy = false, paErr = '', paFilter = '', paOpen = {};
+const paWait = ms => new Promise(r => setTimeout(r, ms));
+async function eut(path, params, text) {
+  for (let i = 0; ; i++) {
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 20000);
+    try {
+      const r = await fetch(EUT + path, { method: 'POST', body: new URLSearchParams({ db: 'pubmed', tool: 'hemonc-pocket', ...params }), signal: ctl.signal });
+      if (r.ok) return text ? await r.text() : await r.json();
+      if (i >= 3 || (r.status !== 429 && r.status < 500)) throw new Error('PubMed answered ' + r.status);
+    } catch (e) { if (i >= 3 || !/answered|abort/i.test(e.message)) throw e; }
+    finally { clearTimeout(to); }
+    await paWait(1200 * (i + 1));
+  }
+}
+const paPlain = h => (new DOMParser().parseFromString(String(h || ''), 'text/html').body.textContent || '').replace(/\s+/g, ' ').trim();
+const paUnread = () => PA.items.filter(p => !paSeen[p.id]).length;
+async function loadPapers(days = PA.days) {
+  if (paBusy) return; paBusy = true; paErr = ''; paRefresh();
+  try {
+    const groups = {};
+    for (const g of PAPER_GROUPS) {
+      const r = (await eut('esearch.fcgi', { term: g.q, reldate: days, datetype: 'edat', retmax: 80, sort: 'pub_date', retmode: 'json' })).esearchresult;
+      if (!r || !Array.isArray(r.idlist) || r.ERROR) throw new Error('PubMed search failed');
+      for (const id of r.idlist) (groups[id] ||= []).push(g.id);
+      await paWait(450);
+    }
+    const ids = Object.keys(groups), items = [];
+    for (let i = 0; i < ids.length; i += 150) {
+      const s = (await eut('esummary.fcgi', { id: ids.slice(i, i + 150).join(','), retmode: 'json' })).result;
+      if (!s) throw new Error('PubMed summary failed');
+      for (const id of s.uids || []) {
+        const x = s[id]; if (!x || x.error) continue;
+        const au = (x.authors || []).filter(a => a.authtype === 'Author').map(a => a.name), ent = ((x.history || []).find(h => h.pubstatus === 'entrez') || {}).date || '';
+        items.push({ id, t: paPlain(x.title), j: x.source, dt: x.epubdate || x.pubdate, e: ent.slice(0, 10).replace(/\//g, '-'), a: au[0] ? au[0] + (au.length > 1 ? ' et al.' : '') : '', doi: ((x.articleids || []).find(a => a.idtype === 'doi') || {}).value || '', rv: (x.pubtype || []).includes('Review'), g: groups[id] });
+      }
+      await paWait(450);
+    }
+    items.sort((a, b) => b.e.localeCompare(a.e) || b.id - a.id);
+    Object.assign(PA, { days, at: Date.now(), items }); LS.set('hoa.papers', PA);
+    const keep = Date.now() - 90 * 864e5; for (const k in paSeen) if (paSeen[k] < keep) delete paSeen[k]; LS.set('hoa.papersSeen', paSeen);
+  } catch (e) { paErr = navigator.onLine === false ? 'You are offline.' : 'PubMed could not be reached. Try again in a moment. (The Claude preview blocks it; the installed app does not.)'; }
+  paBusy = false; paRefresh();
+}
+function paRefresh() { const n = route().name; if (n === 'papers' || n === 'home') render(true); else renderNav(); }
+const paRead = id => { paSeen[id] = Date.now(); LS.set('hoa.papersSeen', paSeen); };
+function paCard(p) {
+  const un = !paSeen[p.id], sv = paSaved.some(x => x.id === p.id), o = paOpen[p.id], pm = `https://pubmed.ncbi.nlm.nih.gov/${p.id}/`;
+  return `<article class="pa ${un ? 'un' : ''}"><div class="small"><b>${esc(p.j)}</b> · ${esc(p.dt)}${p.rv ? ' · Review' : ''}${un ? ' <span class="badge acc">new</span>' : ''}</div>
+   <a class="pa-t" href="${p.doi ? 'https://doi.org/' + encodeURI(p.doi).replace(/[?#]/g, encodeURIComponent) : pm}" target="_blank" rel="noopener noreferrer" data-pa="open" data-id="${p.id}">${esc(p.t)}</a>
+   <div class="small">${esc(p.a)}</div>
+   <div class="row"><button class="btn small" data-pa="abs" data-id="${p.id}" aria-expanded="${!!o}">${o ? 'Hide abstract' : 'Abstract'}</button><a class="btn small" href="${pm}" target="_blank" rel="noopener noreferrer" data-pa="open" data-id="${p.id}">PubMed ↗</a><button class="btn small" data-pa="save" data-id="${p.id}" aria-pressed="${sv}">${sv ? '★ Saved' : '☆ Save'}</button></div>
+   ${o ? `<div class="pa-abs">${esc(o)}</div>` : ''}</article>`;
+}
+VIEWS.papers = () => {
+  const f = paFilter, list = f === 'saved' ? paSaved : f === 'new' ? PA.items.filter(p => !paSeen[p.id]) : PA.items, shown = new Set();
+  const chip = (id, l) => `<button class="chip ${f === id ? 'on' : ''}" data-pa="filter" data-v="${id}">${l}</button>`;
+  const secs = f === 'saved' ? (list.length ? list.map(paCard).join('') : '') : PAPER_GROUPS.filter(g => !f || f === 'new' || f === g.id).map(g => {
+    const ps = list.filter(p => p.g.includes(g.id) && !shown.has(p.id)); ps.forEach(p => shown.add(p.id));
+    return ps.length ? `<h2>${esc(g.t)} <span class="small">${ps.length}</span></h2><p class="small mt0">${esc(g.d)}</p>${ps.map(paCard).join('')}` : ''; }).join('');
+  return `<div class="spread"><h1>Papers</h1><div class="row"><select data-pa-days aria-label="Period" style="width:auto">${[[1, 'Last day'], [7, 'Last 7 days'], [30, 'Last 30 days']].map(([v, l]) => `<option value="${v}" ${PA.days === v ? 'selected' : ''}>${l}</option>`).join('')}</select><button class="btn" data-pa="load" ${paBusy ? 'disabled' : ''}>${paBusy ? 'Loading…' : 'Refresh'}</button></div></div>
+   <p class="sub">${PA.at ? `${PA.items.length} papers, ${paUnread()} new. ${paBusy ? 'Updating now; last checked' : 'Checked'} ${esc(new Date(PA.at).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }))}.` : 'New haematology and oncology papers from PubMed.'}</p>
+   ${paErr ? `<div class="notice">${esc(paErr)}</div>` : ''}
+   <div class="row" style="margin-bottom:10px">${chip('', 'All')}${chip('new', 'New')}${chip('saved', 'Saved')}${PAPER_GROUPS.map(g => chip(g.id, esc(g.t))).join('')}</div>
+   ${paUnread() && f !== 'saved' ? '<button class="btn small" data-pa="allread">Mark all as read</button>' : ''}
+   ${secs || `<div class="card muted">${paBusy ? 'Loading from PubMed…' : f === 'saved' ? 'No saved papers yet.' : f === 'new' ? 'Nothing new.' : 'No papers in this period.'}</div>`}
+   <p class="small">Source: PubMed (NLM). Papers are matched by search terms and can include reviews or miss very recent ones. Dates are PubMed entry dates. Not a treatment recommendation.</p>`;
+};
+document.addEventListener('click', async ev => {
+  const el = ev.target.closest('[data-pa]'); if (!el) return; const id = el.dataset.id, a = el.dataset.pa;
+  if (a === 'load') loadPapers();
+  else if (a === 'filter') { paFilter = el.dataset.v; render(true); }
+  else if (a === 'open') { paRead(id); setTimeout(() => render(true), 300); }
+  else if (a === 'allread') { PA.items.forEach(p => { paSeen[p.id] = Date.now(); }); LS.set('hoa.papersSeen', paSeen); render(true); }
+  else if (a === 'save') { const p = PA.items.find(x => x.id === id) || paSaved.find(x => x.id === id); paSaved = paSaved.some(x => x.id === id) ? paSaved.filter(x => x.id !== id) : [p, ...paSaved]; LS.set('hoa.papersSaved', paSaved); render(true); }
+  else if (a === 'abs') {
+    if (paOpen[id]) { delete paOpen[id]; return render(true); }
+    el.disabled = true; el.textContent = 'Loading…'; paRead(id);
+    try { const x = new DOMParser().parseFromString(await eut('efetch.fcgi', { id, retmode: 'xml' }, true), 'text/xml');
+      paOpen[id] = [...x.querySelectorAll('Abstract > AbstractText')].map(n => (n.getAttribute('Label') ? n.getAttribute('Label') + ': ' : '') + n.textContent.trim()).join('\n\n') || 'No abstract in PubMed yet.';
+    } catch (e) { toast('Abstract could not be loaded'); }
+    if (route().name === 'papers') render(true);
+  }
+});
+document.addEventListener('change', ev => { if (ev.target.hasAttribute('data-pa-days')) loadPapers(+ev.target.value); });
+// Papers load only when the tab is opened (or Refresh is tapped): no timers, nothing in the background.
+window.addEventListener('hashchange', () => { if (route().name === 'papers') loadPapers(); });
+document.addEventListener('click', ev => { if (ev.target.closest('#nav a[href="#papers"]') && route().name === 'papers') loadPapers(); });
+if (route().name === 'papers') loadPapers();
 
 render();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });

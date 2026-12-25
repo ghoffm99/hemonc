@@ -15,7 +15,7 @@ Open the address in **Safari** on the iPad → Share → **Add to Home Screen**.
 Patients tab → choose a passphrase (encrypts patient data with AES-256; no recovery if forgotten). Settings → set auto-lock, export an encrypted backup regularly.
 
 ## Updating
-Replace the files in the repository; bump the cache name in sw.js (`hemonc-1.2.1` → `hemonc-1.0.1`) so the iPad loads the new version. Your data and your edited checklists/regimens are kept.
+Replace the files in the repository; bump the cache name in sw.js (`hemonc-1.4.0` → `hemonc-1.0.1`) so the iPad loads the new version. Your data and your edited checklists/regimens are kept.
 
 ## Data protection
 Pseudonymised data are still personal data (GDPR). Before using it with real patients, check with the LMU Klinikum data protection officer/IT whether notes on a personal device are allowed.

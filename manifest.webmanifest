@@ -5,22 +5,22 @@
  "scope": "./",
  "display": "standalone",
  "orientation": "any",
- "background_color": "#f3f5f7",
- "theme_color": "#0d6b84",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
  "description": "Pseudonymised haem/onc notes, Onkopedia links, checklists and regimens \u2013 offline, local-only.",
  "icons": [
   {
-   "src": "icons/icon-192.png",
+   "src": "icons/icon-192.png?v=122",
    "sizes": "192x192",
    "type": "image/png"
   },
   {
-   "src": "icons/icon-512.png",
+   "src": "icons/icon-512.png?v=122",
    "sizes": "512x512",
    "type": "image/png"
   },
   {
-   "src": "icons/icon-512.png",
+   "src": "icons/icon-512.png?v=122",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
